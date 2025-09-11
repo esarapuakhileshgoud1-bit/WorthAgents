@@ -2,8 +2,12 @@ import OpenAI from "openai";
 import type { ContentGenerationRequest } from "@shared/schema";
 
 // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
+if (!process.env.OPENAI_API_KEY) {
+  throw new Error("❌ Missing OpenAI API key. Please set OPENAI_API_KEY in environment variables.");
+}
+
 const openai = new OpenAI({ 
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR || "default_key"
+  apiKey: process.env.OPENAI_API_KEY
 });
 
 export interface GeneratedContent {
